@@ -8,94 +8,70 @@
  * ------------------------------------------------------------
  */{
   "sections": {
-    "section": {
-      "type": "section",
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {
+        "title_color": "#5F0300",
+        "chip_active_background": "#FCE6E6",
+        "chip_active_border": "#F6B2B0",
+        "chip_active_text": "#E10600",
+        "chip_inactive_border": "#EDEDED",
+        "padding-block-start": 48,
+        "padding-block-end": 8
+      },
       "blocks": {
-        "text_tqQTNE": {
-          "type": "text",
-          "name": "Title",
+        "chip_all": {
+          "type": "category_link",
           "settings": {
-            "text": "<h1>{{ closest.collection.title }}</h1>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-primary--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "label": "All"
+          }
         },
-        "text_twGGkJ": {
-          "type": "text",
-          "name": "Description",
+        "chip_birthday": {
+          "type": "category_link",
           "settings": {
-            "text": "{{ closest.collection.description }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "rte",
-            "font": "var(--font-primary--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "label": "Birthday"
+          }
+        },
+        "chip_thankyou": {
+          "type": "category_link",
+          "settings": {
+            "label": "Thank you"
+          }
+        },
+        "chip_love": {
+          "type": "category_link",
+          "settings": {
+            "label": "Love & Romance"
+          }
+        },
+        "chip_sympathy": {
+          "type": "category_link",
+          "settings": {
+            "label": "Sympathy"
+          }
+        },
+        "chip_getwell": {
+          "type": "category_link",
+          "settings": {
+            "label": "Get Well"
+          }
+        },
+        "chip_justbecause": {
+          "type": "category_link",
+          "settings": {
+            "label": "Just Because"
+          }
         }
       },
       "block_order": [
-        "text_tqQTNE",
-        "text_twGGkJ"
-      ],
-      "name": "Collection heading",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-1",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
+        "chip_all",
+        "chip_birthday",
+        "chip_thankyou",
+        "chip_love",
+        "chip_sympathy",
+        "chip_getwell",
+        "chip_justbecause"
+      ]
     },
     "main": {
       "type": "main-collection",
@@ -105,13 +81,13 @@
           "static": true,
           "settings": {
             "enable_filtering": true,
-            "filter_style": "horizontal",
+            "filter_style": "vertical",
             "filter_width": "centered",
-            "text_label_case": "default",
+            "text_label_case": "uppercase",
             "show_swatch_label": false,
             "show_filter_label": false,
             "enable_sorting": true,
-            "enable_grid_density": true,
+            "enable_grid_density": false,
             "inherit_color_scheme": true,
             "color_scheme": "",
             "padding-block-start": 8,
@@ -201,12 +177,24 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "buy_buttons": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": false,
+                "show_pickup_availability": false,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
             }
           },
           "block_order": [
             "card-gallery",
             "product_title_4nY4eT",
-            "price_EzJzMm"
+            "price_EzJzMm",
+            "buy_buttons"
           ]
         }
       },
@@ -216,10 +204,17 @@
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
         "full_width_on_mobile": true,
-        "columns_gap_horizontal": 16,
+        "columns_gap_horizontal": 24,
         "columns_gap_vertical": 24,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
+        "enable_promo": true,
+        "promo_position": 7,
+        "promo_heading": "Celebrate with 15% off fruit gifts",
+        "promo_subheading": "Celebrate fruit gifts or special limited-time promo.",
+        "promo_button_text": "Explore Deals",
+        "promo_overlay_color": "#000000",
+        "promo_overlay_opacity": 40,
         "color_scheme": "scheme-1",
         "padding-block-start": 0,
         "padding-block-end": 32
@@ -227,7 +222,7 @@
     }
   },
   "order": [
-    "section",
+    "collection-header",
     "main"
   ]
 }

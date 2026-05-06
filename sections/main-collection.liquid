@@ -60,6 +60,11 @@
             {% content_for 'block', type: '_product-card', id: 'product-card', closest.product: product %}
             {% # theme-check-enable %}
           </li>
+          {% if section.settings.enable_promo and forloop.index == section.settings.promo_position %}
+            <li class="product-grid__item product-grid__item--promo" data-promo-card="true">
+              {% render 'collection-promo-card', section: section %}
+            </li>
+          {% endif %}
         {% endfor %}
       {% endcapture %}
 
@@ -81,6 +86,61 @@
     @media screen and (min-width: 750px) {
       grid-column: var(--grid-column--desktop);
     }
+  }
+
+  /* Product card image gradient background */
+  .product-grid__item .product-media-container {
+    background: linear-gradient(180deg, #F2E7DF 0%, #F5F1F1 100%);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .product-grid__item .product-media {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* ATC button override for product cards */
+  .product-grid__item .button--add-to-cart,
+  .product-grid__item buy-buttons .button,
+  .product-grid__item .product-card__button {
+    background-color: #E10600;
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 4px 24px;
+    border: none;
+    width: 100%;
+    font-size: var(--font-size--sm);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .product-grid__item .button--add-to-cart:hover,
+  .product-grid__item buy-buttons .button:hover,
+  .product-grid__item .product-card__button:hover {
+    background-color: #C10500;
+    color: #FFFFFF;
+  }
+
+  /* Vertical filter border color override */
+  .facets--vertical .facets__item::before,
+  .facets--vertical .sorting-filter::before {
+    border-top-color: #E2CCBB;
+  }
+
+  /* Vertical filter group titles */
+  .facets--vertical .facets__heading {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12px;
+    color: #464646;
+    font-family: var(--font-body--family);
+  }
+
+  /* Promo card grid item */
+  .product-grid__item--promo {
+    min-height: 508px;
   }
 {% endstylesheet %}
 
@@ -230,6 +290,65 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.promo_banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_promo",
+      "label": "t:settings.enable_promo",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "promo_position",
+      "label": "t:settings.promo_position",
+      "default": 7
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "t:settings.promo_image"
+    },
+    {
+      "type": "text",
+      "id": "promo_heading",
+      "label": "t:settings.promo_heading",
+      "default": "Celebrate with 15% off fruit gifts"
+    },
+    {
+      "type": "textarea",
+      "id": "promo_subheading",
+      "label": "t:settings.promo_subheading",
+      "default": "Celebrate fruit gifts or special limited-time promo."
+    },
+    {
+      "type": "text",
+      "id": "promo_button_text",
+      "label": "t:settings.promo_button_text",
+      "default": "Explore Deals"
+    },
+    {
+      "type": "url",
+      "id": "promo_button_url",
+      "label": "t:settings.promo_button_url"
+    },
+    {
+      "type": "color",
+      "id": "promo_overlay_color",
+      "label": "t:settings.promo_overlay_color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "promo_overlay_opacity",
+      "label": "t:settings.promo_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
     },
     {
       "type": "header",

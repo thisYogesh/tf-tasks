@@ -1,0 +1,296 @@
+<div
+  class="section section--page-width collection-header"
+  style="
+    --collection-header-padding-top: {{ section.settings.padding-block-start }}px;
+    --collection-header-padding-bottom: {{ section.settings.padding-block-end }}px;
+    --collection-header-title-color: {{ section.settings.title_color }};
+    --chip-active-bg: {{ section.settings.chip_active_background }};
+    --chip-active-border: {{ section.settings.chip_active_border }};
+    --chip-active-text: {{ section.settings.chip_active_text }};
+    --chip-inactive-border: {{ section.settings.chip_inactive_border }};
+  "
+>
+  <div class="collection-header__inner page-width">
+    {%- comment -%} Breadcrumb {%- endcomment -%}
+    <nav class="collection-header__breadcrumb" aria-label="Breadcrumb">
+      <ol class="collection-header__breadcrumb-list">
+        <li class="collection-header__breadcrumb-item">
+          <a href="{{ routes.root_url }}" class="collection-header__breadcrumb-link collection-header__breadcrumb-link--underline">
+            {{ 'general.breadcrumbs.home' | t | default: 'Home' }}
+          </a>
+        </li>
+        <li class="collection-header__breadcrumb-item">
+          <span class="collection-header__breadcrumb-separator" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 3L11 8L6 13" stroke="#464646" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="collection-header__breadcrumb-current" aria-current="page">{{ collection.title }}</span>
+        </li>
+      </ol>
+    </nav>
+
+    {%- comment -%} Collection Title {%- endcomment -%}
+    <h1 class="collection-header__title">{{ collection.title }}</h1>
+
+    {%- comment -%} Category Chips {%- endcomment -%}
+    {% if section.blocks.size > 0 %}
+      <div class="collection-header__chips">
+        {% for block in section.blocks %}
+          {% if block.type == 'category_link' %}
+            {% liquid
+              assign chip_url = block.settings.url
+              assign chip_label = block.settings.label
+              assign is_active = false
+              if chip_url != blank and request.path == chip_url
+                assign is_active = true
+              endif
+            %}
+            <a
+              href="{{ chip_url | default: '#' }}"
+              class="collection-header__chip{% if is_active %} collection-header__chip--active{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {{ chip_label | escape }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .collection-header {
+    padding-block-start: var(--collection-header-padding-top, 48px);
+    padding-block-end: var(--collection-header-padding-bottom, 8px);
+    padding-inline: 64px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collection-header {
+      padding-inline: 16px;
+      padding-block-start: 24px;
+    }
+  }
+
+  .collection-header__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Breadcrumb */
+  .collection-header__breadcrumb-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .collection-header__breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .collection-header__breadcrumb-link,
+  .collection-header__breadcrumb-current {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 17px;
+    color: #464646;
+    text-decoration: none;
+  }
+
+  .collection-header__breadcrumb-link--underline {
+    text-decoration: underline;
+  }
+
+  .collection-header__breadcrumb-link:hover {
+    opacity: 0.7;
+  }
+
+  .collection-header__breadcrumb-separator {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Title */
+  .collection-header__title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 58px;
+    letter-spacing: -0.96px;
+    color: var(--collection-header-title-color, #5F0300);
+  }
+
+  @media screen and (max-width: 749px) {
+    .collection-header__title {
+      font-size: 32px;
+      line-height: 40px;
+      letter-spacing: -0.64px;
+    }
+  }
+
+  /* Category Chips */
+  .collection-header__chips {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .collection-header__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-header__chips {
+      flex-wrap: wrap;
+    }
+  }
+
+  .collection-header__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 24px;
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #1D1D1D;
+    background-color: #FFFFFF;
+    border: 1px solid var(--chip-inactive-border, #EDEDED);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .collection-header__chip:hover {
+    border-color: var(--chip-active-border, #F6B2B0);
+  }
+
+  .collection-header__chip--active {
+    background-color: var(--chip-active-bg, #FCE6E6);
+    border-color: var(--chip-active-border, #F6B2B0);
+    color: var(--chip-active-text, #E10600);
+    font-weight: 600;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.collection_header",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "t:settings.title_color",
+      "default": "#5F0300"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.category_menu"
+    },
+    {
+      "type": "color",
+      "id": "chip_active_background",
+      "label": "t:settings.chip_active_background",
+      "default": "#FCE6E6"
+    },
+    {
+      "type": "color",
+      "id": "chip_active_border",
+      "label": "t:settings.chip_active_border",
+      "default": "#F6B2B0"
+    },
+    {
+      "type": "color",
+      "id": "chip_active_text",
+      "label": "t:settings.chip_active_text",
+      "default": "#E10600"
+    },
+    {
+      "type": "color",
+      "id": "chip_inactive_border",
+      "label": "t:settings.chip_inactive_border",
+      "default": "#EDEDED"
+    },
+    {
+      "type": "header",
+      "content": "t:content.section_layout"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_link",
+      "name": "t:names.category_link",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:settings.label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:settings.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.collection_header",
+      "blocks": [
+        {
+          "type": "category_link",
+          "settings": {
+            "label": "All"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

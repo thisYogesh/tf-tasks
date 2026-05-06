@@ -151,7 +151,8 @@
     "width": "Width",
     "width_is_automatically_optimized": "Width is automatically optimized for mobile.",
     "app_required_for_ratings": "An app is required for product ratings. [Learn more](https://help.shopify.com/manual/apps)",
-    "navigation": "Navigation"
+    "navigation": "Navigation",
+    "promo_banner": "Promo banner"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Join our email list</h2>",
@@ -434,7 +435,9 @@
     "video_section": "Video",
     "view_all_button": "View all",
     "pills": "Pills",
-    "comparison_slider": "Comparison slider"
+    "comparison_slider": "Comparison slider",
+    "collection_header": "Collection header",
+    "category_link": "Category link"
   },
   "options": {
     "above_carousel": "Above carousel",
@@ -1174,7 +1177,22 @@
     "cs_slider_inner_color": "Slider inner color",
     "text_on_images": "Text on images",
     "x_position": "Horizontal position",
-    "y_position": "Vertical position"
+    "y_position": "Vertical position",
+    "title_color": "Title color",
+    "category_menu": "Category menu",
+    "chip_active_background": "Active chip background",
+    "chip_active_border": "Active chip border",
+    "chip_active_text": "Active chip text",
+    "chip_inactive_border": "Inactive chip border",
+    "enable_promo": "Enable promo banner",
+    "promo_position": "Promo grid position",
+    "promo_heading": "Promo heading",
+    "promo_subheading": "Promo subheading",
+    "promo_button_text": "Promo button text",
+    "promo_button_url": "Promo button link",
+    "promo_overlay_color": "Promo overlay color",
+    "promo_overlay_opacity": "Promo overlay opacity",
+    "promo_image": "Promo image"
   },
   "text_defaults": {
     "accordion_heading": "Accordion heading",

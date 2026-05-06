@@ -1,0 +1,170 @@
+{% doc %}
+  Collection Promo Card
+
+  Renders a promotional banner card inside the product grid.
+  Uses section settings for image, text, and overlay configuration.
+
+  @param {object} section - The section object containing promo settings
+
+  @example
+  {% render 'collection-promo-card', section: section %}
+{% enddoc %}
+
+{% liquid
+  assign promo_image = section.settings.promo_image
+  assign promo_heading = section.settings.promo_heading
+  assign promo_subheading = section.settings.promo_subheading
+  assign promo_button_text = section.settings.promo_button_text
+  assign promo_button_url = section.settings.promo_button_url
+  assign overlay_color = section.settings.promo_overlay_color | default: '#000000'
+  assign overlay_opacity = section.settings.promo_overlay_opacity | default: 40
+  assign overlay_opacity_decimal = overlay_opacity | divided_by: 100.0
+%}
+
+<a
+  href="{{ promo_button_url | default: '#' }}"
+  class="collection-promo-card"
+  style="
+    --promo-overlay-color: {{ overlay_color }};
+    --promo-overlay-opacity: {{ overlay_opacity_decimal }};
+  "
+  aria-label="{{ promo_heading | escape }}"
+>
+  {% if promo_image != blank %}
+    <div class="collection-promo-card__media">
+      {{
+        promo_image
+        | image_url: width: promo_image.width
+        | image_tag:
+          sizes: '(min-width: 750px) 336px, 50vw',
+          widths: '168,336,504,672',
+          loading: 'lazy',
+          class: 'collection-promo-card__image',
+          alt: promo_heading
+      }}
+    </div>
+  {% else %}
+    <div class="collection-promo-card__media collection-promo-card__media--placeholder">
+      {{ 'image' | placeholder_svg_tag: 'collection-promo-card__placeholder' }}
+    </div>
+  {% endif %}
+
+  <div class="collection-promo-card__overlay"></div>
+
+  <div class="collection-promo-card__content">
+    <div class="collection-promo-card__text">
+      {% if promo_heading != blank %}
+        <h3 class="collection-promo-card__heading">{{ promo_heading | escape }}</h3>
+      {% endif %}
+      {% if promo_subheading != blank %}
+        <p class="collection-promo-card__subheading">{{ promo_subheading | escape }}</p>
+      {% endif %}
+    </div>
+    {% if promo_button_text != blank %}
+      <span class="collection-promo-card__button">{{ promo_button_text | escape }}</span>
+    {% endif %}
+  </div>
+</a>
+
+<style>
+  .collection-promo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 508px;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+
+  .collection-promo-card__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .collection-promo-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .collection-promo-card__media--placeholder {
+    background-color: #D9D9D9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .collection-promo-card__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .collection-promo-card__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, var(--promo-overlay-opacity, 0.4)) 0%,
+      transparent 60%
+    );
+  }
+
+  .collection-promo-card__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .collection-promo-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .collection-promo-card__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.64px;
+    color: #FFFFFF;
+  }
+
+  .collection-promo-card__subheading {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    color: #FFFFFF;
+  }
+
+  .collection-promo-card__button {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--font-body--family);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-bottom: 1px solid #FFFFFF;
+    padding-bottom: 1px;
+  }
+
+  .collection-promo-card:hover .collection-promo-card__button {
+    opacity: 0.8;
+  }
+</style>
