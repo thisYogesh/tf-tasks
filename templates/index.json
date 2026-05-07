@@ -281,10 +281,34 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "blog_article_list": {
+      "type": "blog-article-list",
+      "settings": {
+        "heading": "Fruit gifting inspiration hub",
+        "subheading": "Fresh ideas for thoughtful fruit gifts",
+        "button_text": "Read the Blog",
+        "card_button_text": "Read More",
+        "layout_type": "carousel",
+        "post_limit": 6,
+        "columns": 4,
+        "columns_gap": 24,
+        "mobile_card_size": "80cqw",
+        "icons_style": "none",
+        "heading_color": "#5F0300",
+        "cta_color": "#E10600",
+        "card_bg_color": "#FBF7F5",
+        "section_width": "page-width",
+        "gap": 40,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 80
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "blog_article_list"
   ]
 }
