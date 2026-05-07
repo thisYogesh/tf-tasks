@@ -437,7 +437,8 @@
     "pills": "Pills",
     "comparison_slider": "Comparison slider",
     "collection_header": "Collection header",
-    "category_link": "Category link"
+    "category_link": "Category link",
+    "blog_article_list": "Blog article list"
   },
   "options": {
     "above_carousel": "Above carousel",
@@ -1192,7 +1193,13 @@
     "promo_button_url": "Promo button link",
     "promo_overlay_color": "Promo overlay color",
     "promo_overlay_opacity": "Promo overlay opacity",
-    "promo_image": "Promo image"
+    "promo_image": "Promo image",
+    "button_text": "Button text",
+    "button_url": "Button link",
+    "card_button_text": "Card button text",
+    "heading_color": "Heading color",
+    "cta_color": "Button color",
+    "card_bg_color": "Card background"
   },
   "text_defaults": {
     "accordion_heading": "Accordion heading",
