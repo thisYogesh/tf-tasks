@@ -1,0 +1,62 @@
+{%- doc -%}
+  Renders the article title inside a blog article card.
+
+  @param {object} article - The article object (passed from card)
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign display_title = article.title | default: 'Blog article title'
+%}
+
+<h3
+  class="blog-article-card__title"
+  style="font-size: {{ block_settings.font_size }}px; line-height: {{ block_settings.line_height }};"
+  {{ block.shopify_attributes }}
+>
+  {{ display_title }}
+</h3>
+
+{% stylesheet %}
+  .blog-article-card__title {
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    color: var(--color-foreground-heading, #1d1d1d);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .blog-article-card__title {
+      font-size: 16px !important;
+      line-height: 1.375 !important;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.title",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "label": "t:settings.line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.2
+    }
+  ]
+}
+{% endschema %}

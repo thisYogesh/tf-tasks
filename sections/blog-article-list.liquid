@@ -55,49 +55,12 @@
   {% capture list_items %}
     {% for article in section_articles limit: max_posts %}
       <div class="resource-list__item">
-        <div class="blog-article-card">
-          {% if article.url != blank %}
-            <a class="blog-article-card__link" href="{{ article.url }}">
-              <span class="visually-hidden">{{ article.title }}</span>
-            </a>
-          {% endif %}
-          <div class="blog-article-card__image">
-            {% if article.image != blank %}
-              <img
-                src="{{ article.image | image_url: width: 720 }}"
-                alt="{{ article.image.alt | escape }}"
-                loading="lazy"
-                width="{{ article.image.width }}"
-                height="{{ article.image.height }}"
-              >
-            {% else %}
-              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-            {% endif %}
-          </div>
-          <div class="blog-article-card__content">
-            <div class="blog-article-card__text">
-              {% if article.title != blank %}
-                <h3 class="blog-article-card__title">{{ article.title }}</h3>
-              {% else %}
-                <h3 class="blog-article-card__title">Blog article title</h3>
-              {% endif %}
-              {% if article.excerpt_or_content != blank %}
-                <p class="blog-article-card__description">{{ article.excerpt_or_content | strip_html | truncatewords: 12 }}</p>
-              {% else %}
-                <p class="blog-article-card__description">A short description of the blog article goes here.</p>
-              {% endif %}
-            </div>
-            <a
-              class="blog-article-card__read-more"
-              href="{{ article.url | default: '#' }}"
-            >
-              {{ section.settings.card_button_text }}
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
+        {% content_for 'block',
+          id: 'static-blog-article-card',
+          type: '_blog-article-card',
+          article: article,
+          closest.article: article
+        %}
       </div>
       {% unless forloop.last %}
         <!--@list/split-->
@@ -165,94 +128,6 @@
     flex-shrink: 0;
   }
 
-  .blog-article-card {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .blog-article-card__link {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  .blog-article-card__image {
-    border-radius: 8px 8px 0 0;
-    overflow: hidden;
-    aspect-ratio: 3 / 2;
-  }
-
-  .blog-article-card__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .blog-article-card__image .placeholder-svg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .blog-article-card__content {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    justify-content: space-between;
-    padding: 24px;
-    background-color: var(--card-bg-color);
-    border-radius: 0 0 8px 8px;
-    flex: 1;
-  }
-
-  .blog-article-card__text {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .blog-article-card__title {
-    font-family: var(--font-heading--family);
-    font-weight: 600;
-    font-size: 20px;
-    line-height: 24px;
-    color: var(--color-foreground-heading, #1D1D1D);
-    margin: 0;
-  }
-
-  .blog-article-card__description {
-    font-family: var(--font-body--family);
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--color-foreground);
-    margin: 0;
-  }
-
-  .blog-article-card__read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-heading--family);
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 22px;
-    color: var(--cta-color);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    position: relative;
-    z-index: 2;
-    pointer-events: auto;
-  }
-
-  .blog-article-card__read-more svg {
-    flex-shrink: 0;
-  }
-
   @media screen and (max-width: 749px) {
     .blog-article-list__header {
       flex-direction: column;
@@ -278,16 +153,6 @@
       font-size: 14px;
       line-height: 20px;
     }
-
-    .blog-article-card__title {
-      font-size: 16px;
-      line-height: 22px;
-    }
-
-    .blog-article-card__read-more {
-      font-size: 14px;
-      line-height: 20px;
-    }
   }
 {% endstylesheet %}
 
@@ -299,6 +164,9 @@
   "disabled_on": {
     "groups": ["header", "footer"]
   },
+  "blocks": [
+    { "type": "_blog-article-card" }
+  ],
   "settings": [
     {
       "type": "blog",
@@ -333,12 +201,6 @@
       "label": "t:settings.button_url"
     },
     {
-      "type": "text",
-      "id": "card_button_text",
-      "label": "t:settings.card_button_text",
-      "default": "Read More"
-    },
-    {
       "type": "header",
       "content": "t:content.cards_layout"
     },
@@ -347,14 +209,8 @@
       "id": "layout_type",
       "label": "t:settings.layout_type",
       "options": [
-        {
-          "value": "grid",
-          "label": "t:options.grid"
-        },
-        {
-          "value": "carousel",
-          "label": "t:options.carousel"
-        }
+        { "value": "grid", "label": "t:options.grid" },
+        { "value": "carousel", "label": "t:options.carousel" }
       ],
       "default": "carousel"
     },
@@ -381,14 +237,8 @@
       "id": "mobile_card_size",
       "label": "t:settings.mobile_card_size",
       "options": [
-        {
-          "value": "80cqw",
-          "label": "t:options.one_number"
-        },
-        {
-          "value": "60cqw",
-          "label": "t:options.two_number"
-        }
+        { "value": "80cqw", "label": "t:options.one_number" },
+        { "value": "60cqw", "label": "t:options.two_number" }
       ],
       "default": "80cqw"
     },
@@ -418,18 +268,9 @@
       "id": "icons_style",
       "label": "t:settings.icon",
       "options": [
-        {
-          "value": "arrow",
-          "label": "t:options.arrows"
-        },
-        {
-          "value": "chevron",
-          "label": "t:options.chevrons"
-        },
-        {
-          "value": "none",
-          "label": "t:options.none"
-        }
+        { "value": "arrow", "label": "t:options.arrows" },
+        { "value": "chevron", "label": "t:options.chevrons" },
+        { "value": "none", "label": "t:options.none" }
       ],
       "default": "none",
       "visible_if": "{{ section.settings.layout_type == 'carousel' }}"
@@ -439,18 +280,9 @@
       "id": "icons_shape",
       "label": "t:settings.icon_background",
       "options": [
-        {
-          "value": "none",
-          "label": "t:options.none"
-        },
-        {
-          "value": "circle",
-          "label": "t:options.circle"
-        },
-        {
-          "value": "square",
-          "label": "t:options.square"
-        }
+        { "value": "none", "label": "t:options.none" },
+        { "value": "circle", "label": "t:options.circle" },
+        { "value": "square", "label": "t:options.square" }
       ],
       "default": "none",
       "visible_if": "{{ section.settings.icons_style != 'none' }}"
@@ -486,14 +318,8 @@
       "id": "section_width",
       "label": "t:settings.width",
       "options": [
-        {
-          "value": "page-width",
-          "label": "t:options.page"
-        },
-        {
-          "value": "full-width",
-          "label": "t:options.full"
-        }
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
       ],
       "default": "page-width"
     },
@@ -542,6 +368,49 @@
     {
       "name": "t:names.blog_article_list",
       "category": "t:categories.storytelling",
+      "blocks": {
+        "static-blog-article-card": {
+          "type": "_blog-article-card",
+          "name": "t:names.blog_article_card",
+          "static": true,
+          "settings": {
+            "border_radius": 8,
+            "content_gap": 0
+          },
+          "blocks": {
+            "image": {
+              "type": "_blog-article-card-image",
+              "settings": {
+                "aspect_ratio": "3 / 2",
+                "border_radius": 0
+              }
+            },
+            "title": {
+              "type": "_blog-article-card-title",
+              "settings": {
+                "font_size": 20,
+                "line_height": 1.2
+              }
+            },
+            "description": {
+              "type": "_blog-article-card-description",
+              "settings": {
+                "font_size": 14,
+                "line_height": 1.4,
+                "max_words": 12
+              }
+            },
+            "link": {
+              "type": "_blog-article-card-link",
+              "settings": {
+                "text": "Read More",
+                "icon": "arrow"
+              }
+            }
+          },
+          "block_order": ["image", "title", "description", "link"]
+        }
+      },
       "settings": {
         "layout_type": "carousel",
         "post_limit": 6,

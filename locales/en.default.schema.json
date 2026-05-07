@@ -438,7 +438,9 @@
     "comparison_slider": "Comparison slider",
     "collection_header": "Collection header",
     "category_link": "Category link",
-    "blog_article_list": "Blog article list"
+    "blog_article_list": "Blog article list",
+    "blog_article_card": "Blog article card",
+    "read_more": "Read more"
   },
   "options": {
     "above_carousel": "Above carousel",
@@ -955,6 +957,7 @@
     "make_details_sticky_desktop": "Sticky on desktop",
     "make_section_full_width": "Make section full width",
     "max_width": "Max width",
+    "max_words": "Max words",
     // Section header for product card media settings
     "media": "Media",
     "media_fit": "Media fit",

@@ -1,0 +1,85 @@
+{%- doc -%}
+  Renders the read-more link inside a blog article card.
+
+  @param {object} article - The article object (passed from card)
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign href = article.url | default: '#'
+  assign label = block_settings.text | default: 'Read More'
+%}
+
+<a
+  class="blog-article-card__read-more"
+  href="{{ href }}"
+  {{ block.shopify_attributes }}
+>
+  {{ label | escape }}
+  {% case block_settings.icon %}
+    {% when 'arrow' %}
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.167 10h11.666M10.833 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    {% when 'chevron' %}
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+  {% endcase %}
+</a>
+
+{% stylesheet %}
+  .blog-article-card__read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading--family);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--cta-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    width: fit-content;
+  }
+
+  .blog-article-card__read-more svg {
+    flex-shrink: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .blog-article-card__read-more {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.read_more",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Read More"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:settings.icon",
+      "options": [
+        { "value": "arrow", "label": "t:options.arrows" },
+        { "value": "chevron", "label": "t:options.chevrons" },
+        { "value": "none", "label": "t:options.none" }
+      ],
+      "default": "arrow"
+    }
+  ]
+}
+{% endschema %}

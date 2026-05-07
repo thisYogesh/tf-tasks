@@ -1,0 +1,80 @@
+{%- doc -%}
+  Renders the article image inside a blog article card.
+
+  @param {object} article - The article object (passed from card)
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign image = article.image
+%}
+
+<div
+  class="blog-article-card__image"
+  style="aspect-ratio: {{ block_settings.aspect_ratio }}; border-radius: {{ block_settings.border_radius }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if image != blank %}
+    <img
+      src="{{ image | image_url: width: 720 }}"
+      srcset="
+        {% if image.width >= 350 %}{{ image | image_url: width: 350 }} 350w,{% endif %}
+        {% if image.width >= 750 %}{{ image | image_url: width: 750 }} 750w,{% endif %}
+        {% if image.width >= 1100 %}{{ image | image_url: width: 1100 }} 1100w,{% endif %}
+        {{ image | image_url }} {{ image.width }}w
+      "
+      alt="{{ image.alt | escape }}"
+      loading="lazy"
+      width="{{ image.width }}"
+      height="{{ image.height }}"
+    >
+  {% else %}
+    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .blog-article-card__image {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .blog-article-card__image img,
+  .blog-article-card__image .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "t:settings.aspect_ratio",
+      "options": [
+        { "value": "3 / 2", "label": "3:2" },
+        { "value": "4 / 3", "label": "4:3" },
+        { "value": "1 / 1", "label": "1:1" },
+        { "value": "16 / 9", "label": "16:9" }
+      ],
+      "default": "3 / 2"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

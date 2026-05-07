@@ -1,0 +1,70 @@
+{%- doc -%}
+  Renders the article excerpt/description inside a blog article card.
+
+  @param {object} article - The article object (passed from card)
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign content = article.excerpt_or_content | default: 'A short description of the blog article goes here.'
+%}
+
+<p
+  class="blog-article-card__description"
+  style="font-size: {{ block_settings.font_size }}px; line-height: {{ block_settings.line_height }};"
+  {{ block.shopify_attributes }}
+>
+  {{ content | strip_html | truncatewords: block_settings.max_words }}
+</p>
+
+{% stylesheet %}
+  .blog-article-card__description {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .blog-article-card__description {
+      font-size: 14px !important;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.description",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "label": "t:settings.line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.4
+    },
+    {
+      "type": "range",
+      "id": "max_words",
+      "label": "t:settings.max_words",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}
