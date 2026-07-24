@@ -1,0 +1,76 @@
+{%- unless request.design_mode -%}
+  {%- comment -%}
+    VWO A/B Testing — single file for all VWO experiments on this theme.
+    Future VWO tests should be added to this snippet, not a separate file.
+
+    MERCHANT SETUP:
+    1. Paste your VWO Smart Code synchronous script tag in the placeholder below.
+    2. Replace REPLACE_WITH_VWO_CAMPAIGN_ID in the <script> block with your actual VWO campaign ID (a number).
+  {%- endcomment -%}
+
+  <!-- VWO Smart Code — paste your synchronous VWO snippet below this line -->
+  <!-- <script type="text/javascript" id="vwoCode">... your VWO Smart Code here ...</script> -->
+  <!-- End VWO Smart Code -->
+
+  {%- comment -%}
+    AB Test: Country Selector Visibility
+    Control (default): country selector hidden via display: none
+    Variation: country selector shown on desktop (min-width: 750px) via html.vwo-country-selector class
+  {%- endcomment -%}
+
+  <style>
+    /* Control state — hide country selector by default */
+    dropdown-localization-component.dropdown-localization {
+      display: none !important;
+    }
+  </style>
+
+  <style>
+    /* Variation state — show country selector on desktop only when VWO assigns variation */
+    @media screen and (min-width: 750px) {
+      html.vwo-country-selector dropdown-localization-component.dropdown-localization {
+        display: revert !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      var CAMPAIGN_ID = 'REPLACE_WITH_VWO_CAMPAIGN_ID';
+
+      function applyVariation() {
+        document.documentElement.classList.add('vwo-country-selector');
+      }
+
+      function checkVariation(campaignId, variationId) {
+        if (String(campaignId) === String(CAMPAIGN_ID) && variationId && variationId !== 1) {
+          applyVariation();
+        }
+      }
+
+      /* Primary detection — VWO callback when a variation is applied */
+      try {
+        window.VWO = window.VWO || [];
+        window.VWO.push(['onVariationApplied', function(data) {
+          if (!data) return;
+          checkVariation(data[1], data[2]);
+        }]);
+      } catch (e) {
+        /* VWO not loaded — control state remains */
+      }
+
+      /* Fallback — immediate check in case VWO already resolved before this script runs */
+      try {
+        var exp = window._vwo_exp;
+        if (exp && exp[CAMPAIGN_ID] && exp[CAMPAIGN_ID].combination_chosen) {
+          var chosen = exp[CAMPAIGN_ID].combination_chosen;
+          if (chosen && chosen !== 1) {
+            applyVariation();
+          }
+        }
+      } catch (e) {
+        /* VWO not loaded — control state remains */
+      }
+    })();
+  </script>
+{%- endunless -%}
