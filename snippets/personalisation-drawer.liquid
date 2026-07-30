@@ -1,0 +1,176 @@
+{% doc %}
+  @param {product} product - The product object to render variant availability for
+  @example
+    {% render 'personalisation-drawer', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign is_goody = false
+  if product.type == 'Goody'
+    assign is_goody = true
+  elsif product.tags contains 'goody'
+    assign is_goody = true
+  endif
+%}
+
+<personalisation-drawer-component
+  class="personalisation-drawer"
+  data-is-goody="{{ is_goody }}"
+  hidden
+>
+  <div
+    class="personalisation-drawer__fulfilment-inputs"
+    ref="fulfilmentInputs"
+    role="radiogroup"
+    aria-label="Fulfilment method"
+    {% if is_goody %}hidden{% endif %}
+  >
+    <label class="personalisation-drawer__fulfilment-option">
+      <input
+        type="radio"
+        name="fulfilment-{{ product.id }}"
+        value="delivery"
+        checked
+      >
+      <span class="personalisation-drawer__fulfilment-label">Delivery</span>
+    </label>
+
+    <label class="personalisation-drawer__fulfilment-option">
+      <input
+        type="radio"
+        name="fulfilment-{{ product.id }}"
+        value="pickup"
+      >
+      <span class="personalisation-drawer__fulfilment-label">Pickup</span>
+    </label>
+
+    <label class="personalisation-drawer__fulfilment-option">
+      <input
+        type="radio"
+        name="fulfilment-{{ product.id }}"
+        value="shipment"
+      >
+      <span class="personalisation-drawer__fulfilment-label">Shipment</span>
+    </label>
+  </div>
+
+  <ul class="personalisation-drawer__variants" role="list">
+    {% for variant in product.variants %}
+      <li
+        class="personalisation-drawer__variant"
+        data-external-variant-id="{{ variant.id }}"
+        data-variant-id="{{ variant.id }}"
+      >
+        <span class="personalisation-drawer__variant-title">{{ variant.title | escape }}</span>
+        {% if variant.price %}
+          <span class="personalisation-drawer__variant-price">{{ variant.price | money }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</personalisation-drawer-component>
+
+<script type="module">
+  import '@theme/personalisation-drawer';
+</script>
+
+{% stylesheet %}
+  .personalisation-drawer {
+    display: block;
+  }
+
+  .personalisation-drawer[hidden] {
+    display: none;
+  }
+
+  .personalisation-drawer__fulfilment-inputs {
+    display: flex;
+    gap: var(--gap-sm, 8px);
+    padding-block: var(--padding-md, 16px);
+  }
+
+  .personalisation-drawer__fulfilment-inputs[hidden] {
+    display: none;
+  }
+
+  .personalisation-drawer__fulfilment-option {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs, 4px);
+    cursor: pointer;
+    padding: var(--padding-xs, 4px) var(--padding-md, 16px);
+    border: 1px solid var(--color-border, currentColor);
+    border-radius: var(--style-border-radius-buttons-primary, 4px);
+    font-family: var(--font-body--family);
+    font-size: var(--font-paragraph-small--size, 0.875rem);
+    transition: background-color 0.15s ease;
+  }
+
+  .personalisation-drawer__fulfilment-option:has(> input:checked) {
+    background-color: var(--color-foreground, #000);
+    color: var(--color-background, #fff);
+    border-color: var(--color-foreground, #000);
+  }
+
+  .personalisation-drawer__fulfilment-option input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .personalisation-drawer__fulfilment-label {
+    pointer-events: none;
+  }
+
+  .personalisation-drawer__variants {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs, 4px);
+  }
+
+  .personalisation-drawer__variant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--padding-sm, 8px) var(--padding-md, 16px);
+    border: 1px solid var(--color-border, currentColor);
+    border-radius: var(--style-border-radius-buttons-primary, 4px);
+    font-family: var(--font-body--family);
+    font-size: var(--font-paragraph--size, 1rem);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .personalisation-drawer__variant[disabled],
+  .personalisation-drawer__variant.--variant-unavailable {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .personalisation-drawer__variant-title {
+    font-weight: var(--font-weight-semibold, 600);
+  }
+
+  .personalisation-drawer__variant-price {
+    color: rgb(var(--color-foreground-rgb, 0 0 0) / var(--opacity-subdued-text, 0.7));
+    font-size: var(--font-paragraph-small--size, 0.875rem);
+  }
+
+  @media screen and (min-width: 750px) {
+    .personalisation-drawer__fulfilment-inputs {
+      gap: var(--gap-md, 12px);
+    }
+
+    .personalisation-drawer__variant {
+      padding: var(--padding-md, 16px) var(--padding-lg, 24px);
+    }
+  }
+{% endstylesheet %}
